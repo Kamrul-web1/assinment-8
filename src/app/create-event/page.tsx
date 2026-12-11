@@ -283,15 +283,17 @@ uuuu
 
               {/* Submit */}
               <div className="border-t border-gray-100 pt-6">
-                <Link href={'/manage-events'}
-                  type="submit"
-                  disabled={loading}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-green-700 px-6 py-4 text-sm font-bold text-white shadow-lg shadow-green-700/20 transition hover:bg-green-800 disabled:cursor-not-allowed disabled:opacity-60"
-                >
-                  {loading ? "Creating Event..." : "Create Event"}
+             
+<button
+  type="submit"
+  disabled={loading}
+  className="flex w-full items-center justify-center gap-2 rounded-xl bg-green-700 px-6 py-4 text-sm font-bold text-white shadow-lg shadow-green-700/20 transition hover:bg-green-800 disabled:cursor-not-allowed disabled:opacity-60"
+>
+  {loading ? "Creating Event..." : "Create Event"}
 
-                  {!loading && <span className="text-lg">→</span>}
-                </Link>
+  {!loading && <span className="text-lg">→</span>}
+</button>
+
 
                 <p className="mt-3 text-center text-xs text-gray-400">
                   Let's work together to make our community better.
@@ -411,11 +413,7 @@ uuuu
         </div>
 
         {/* Footer */}
-        <div className="mt-8 border-t border-gray-200 py-6 text-center">
-          <p className="text-xs text-gray-400">
-            © 2026 SocialBridge. Together for a Better Tomorrow.
-          </p>
-        </div>
+       
 
       </div>
     </main>
