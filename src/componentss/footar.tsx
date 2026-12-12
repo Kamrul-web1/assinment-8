@@ -1,210 +1,201 @@
 
+"use client";
+
 import Link from "next/link";
 import {
-  ChevronRight,
+  Heart,
   Mail,
   MapPin,
-  Heart,
+  ArrowUpRight,
 } from "lucide-react";
+
 import {
   FaFacebookF,
   FaInstagram,
   FaLinkedinIn,
-  FaTwitter,
+  FaYoutube,
 } from "react-icons/fa";
 
 const Footer = () => {
-  const companyLinks = [
-    "About Us",
-    "Our Mission",
-    "Our Team",
-    "Contact Us",
-  ];
-
-  const activityLinks = [
-    "Winter Clothes Distribution",
-    "Blanket Distribution",
-    "Food Donation",
-    "Community Support",
-  ];
-
-  const informationLinks = [
-    "How It Works",
-    "Create an Event",
-    "Join Events",
-    "FAQs",
-  ];
-
-  const socialLinks = [
-    { icon: FaFacebookF, label: "Facebook" },
-    { icon: FaInstagram, label: "Instagram" },
-    { icon: FaLinkedinIn, label: "LinkedIn" },
-    { icon: FaTwitter, label: "Twitter" },
-  ];
-
   return (
-    <footer className="w-full mt-20">
+    <footer className="w-full overflow-hidden bg-[#1D382E] text-[#F5F0E6]">
+      <div className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 md:px-8 lg:py-16">
 
-      {/* Main Footer */}
-      <div className="relative bg-[#16A34A] text-white">
+        {/* Main Footer */}
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
 
-        {/* Wave */}
-        <div className="absolute bottom-full left-0 w-full overflow-hidden leading-none">
-          <svg
-            viewBox="0 0 1440 180"
-            preserveAspectRatio="none"
-            className="block w-full h-[70px] sm:h-[100px] md:h-[140px] lg:h-[160px]"
-          >
-            <path
-              d="M0,100 C300,240 470,170 720,90 C1000,-10 1180,-10 1440,100 L1440,180 L0,180 Z"
-              fill="#16A34A"
-            />
-          </svg>
-        </div>
+          {/* Brand */}
+          <div className="w-full min-w-0">
+            <Link href="/" className="mb-5 inline-flex items-center gap-2">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#C6A875] text-[#1D382E]">
+                <Heart size={23} />
+              </div>
 
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-6 pt-10 sm:pt-14 md:pt-20 pb-10">
+              <span className="text-2xl font-bold tracking-tight">
+                EventSphere
+              </span>
+            </Link>
 
-          {/* Responsive Grid */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-10 sm:gap-x-10 sm:gap-y-12">
+            <p className="max-w-xs text-sm leading-7 text-[#D5DED8]">
+              Bringing communities together through meaningful events.
+              Join hands, spread kindness and make a positive difference
+              in society.
+            </p>
 
-            {/* Brand */}
-            <div className="col-span-2 lg:col-span-1">
-              <Link href="/" className="inline-block">
-                <h2 className="text-2xl sm:text-3xl font-bold mb-4">
-                  Social<span className="text-green-200">Care.</span>
-                </h2>
-              </Link>
+            {/* Social Links */}
+          <div className="mt-6 flex flex-wrap gap-3">
+  {[
+    { icon: FaFacebookF, href: "https://facebook.com" },
+    { icon: FaInstagram, href: "https://instagram.com" },
+    { icon: FaLinkedinIn, href: "https://linkedin.com" },
+    { icon: FaYoutube, href: "https://youtube.com" },
+  ].map((social, index) => (
+    <a
+      key={index}
+      href={social.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Social media"
+      className="flex h-9 w-9 items-center justify-center rounded-full border border-[#52665C] transition-all duration-300 hover:border-[#C6A875] hover:bg-[#C6A875] hover:text-[#1D382E]"
+    >
+      <social.icon size={17} />
+    </a>
+  ))}
 
-              <p className="text-white/85 text-sm leading-7 max-w-sm">
-                Together, we can make a difference. Join hands with
-                your community to organize social events, support
-                people in need, and create a better tomorrow.
+  <a
+    href="https://x.com"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="X"
+    className="flex h-9 w-9 items-center justify-center rounded-full border border-[#52665C] text-sm font-bold transition-all hover:border-[#C6A875] hover:bg-[#C6A875] hover:text-[#1D382E]"
+  >
+    X
+  </a>
+</div>
+          </div>
+
+          {/* Quick Links */}
+          <div className="w-full min-w-0">
+            <h3 className="mb-5 text-lg font-semibold text-[#C6A875]">
+              Quick Links
+            </h3>
+
+            <ul className="space-y-3 text-sm text-[#D5DED8]">
+              <li>
+                <Link href="/" className="transition hover:text-[#C6A875]">
+                  Home
+                </Link>
+              </li>
+              <li>
+                <Link href="/upcoming-events" className="transition hover:text-[#C6A875]">
+                  Upcoming Events
+                </Link>
+              </li>
+              <li>
+                <Link href="/about" className="transition hover:text-[#C6A875]">
+                  About Us
+                </Link>
+              </li>
+              <li>
+                <Link href="/contact" className="transition hover:text-[#C6A875]">
+                  Contact Us
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Community */}
+          <div className="w-full min-w-0">
+            <h3 className="mb-5 text-lg font-semibold text-[#C6A875]">
+              Community
+            </h3>
+
+            <ul className="space-y-3 text-sm text-[#D5DED8]">
+              <li>
+                <Link href="/create-event" className="transition hover:text-[#C6A875]">
+                  Create Event
+                </Link>
+              </li>
+              <li>
+                <Link href="/manage-events" className="transition hover:text-[#C6A875]">
+                  Manage Events
+                </Link>
+              </li>
+              <li>
+                <Link href="/joined-events" className="transition hover:text-[#C6A875]">
+                  Joined Events
+                </Link>
+              </li>
+              <li>
+                <Link href="/gallery" className="transition hover:text-[#C6A875]">
+                  Community Gallery
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Newsletter */}
+          <div className="w-full min-w-0">
+            <h3 className="mb-5 text-lg font-semibold text-[#C6A875]">
+              Stay Connected
+            </h3>
+
+            <p className="mb-4 text-sm leading-6 text-[#D5DED8]">
+              Subscribe to receive updates about upcoming events and
+              community activities.
+            </p>
+
+            <form
+              onSubmit={(e) => e.preventDefault()}
+              className="flex w-full min-w-0 overflow-hidden rounded-lg border border-[#52665C] bg-[#29463A]"
+            >
+              <input
+                type="email"
+                required
+                placeholder="Your email address"
+                aria-label="Email address"
+                className="w-full min-w-0 flex-1 bg-transparent px-3 py-3 text-sm text-white outline-none placeholder:text-[#A7B5AC]"
+              />
+
+              <button
+                type="submit"
+                aria-label="Subscribe"
+                className="shrink-0 bg-[#C6A875] px-4 text-[#1D382E] transition hover:bg-[#D8BC8D]"
+              >
+                <ArrowUpRight size={20} />
+              </button>
+            </form>
+
+            <div className="mt-5 space-y-3 text-sm text-[#D5DED8]">
+              <p className="flex min-w-0 items-center gap-2 break-all">
+                <Mail size={16} className="shrink-0 text-[#C6A875]" />
+                support@eventsphere.com
               </p>
 
-              <div className="flex items-center gap-5 mt-5">
-                {socialLinks.map(({ icon: Icon, label }) => (
-                  <Link
-                    key={label}
-                    href="#"
-                    aria-label={label}
-                    className="hover:text-green-200 hover:-translate-y-1 transition-all duration-200"
-                  >
-                    <Icon className="w-5 h-5" />
-                  </Link>
-                ))}
-              </div>
+              <p className="flex items-center gap-2">
+                <MapPin size={16} className="shrink-0 text-[#C6A875]" />
+                Dhaka, Bangladesh
+              </p>
             </div>
-
-            {/* Company */}
-            <div>
-              <h3 className="text-base sm:text-lg font-bold mb-5">
-                Company
-              </h3>
-
-              <ul className="space-y-3 text-sm text-white/85">
-                {companyLinks.map((item) => (
-                  <li key={item}>
-                    <Link
-                      href="#"
-                      className="hover:text-green-200 transition"
-                    >
-                      {item}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Activities */}
-            <div>
-              <h3 className="text-base sm:text-lg font-bold mb-5">
-                Our Activities
-              </h3>
-
-              <ul className="space-y-3 text-sm text-white/85">
-                {activityLinks.map((item) => (
-                  <li key={item}>
-                    <Link
-                      href="#"
-                      className="flex items-start gap-1.5 hover:text-green-200 transition"
-                    >
-                      <ChevronRight
-                        size={15}
-                        className="shrink-0 mt-0.5"
-                      />
-                      <span>{item}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Information */}
-            <div>
-              <h3 className="text-base sm:text-lg font-bold mb-5">
-                Information
-              </h3>
-
-              <ul className="space-y-3 text-sm text-white/85">
-                {informationLinks.map((item) => (
-                  <li key={item}>
-                    <Link
-                      href="#"
-                      className="flex items-start gap-1.5 hover:text-green-200 transition"
-                    >
-                      <ChevronRight
-                        size={15}
-                        className="shrink-0 mt-0.5"
-                      />
-                      <span>{item}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
           </div>
 
-          {/* Contact Info */}
-          <div className="border-t border-white/20 mt-10 sm:mt-12 pt-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-
-            <div className="flex items-center gap-2 text-sm text-white/85 min-w-0">
-              <Mail size={17} className="shrink-0" />
-              <span className="break-all">support@socialcare.com</span>
-            </div>
-
-            <div className="flex items-center gap-2 text-sm text-white/85">
-              <MapPin size={17} className="shrink-0" />
-              <span>Serving Communities Across Bangladesh</span>
-            </div>
-
-            <div className="flex items-center gap-2 text-sm text-white/85">
-              <Heart size={16} className="shrink-0 fill-white" />
-              <span>Made with Love for Humanity</span>
-            </div>
-
-          </div>
         </div>
-      </div>
 
-      {/* Copyright */}
-      <div className="bg-[#18181B] text-white py-5 px-4">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-3 text-center">
+        {/* Bottom Footer */}
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-[#52665C] pt-7 text-center sm:mt-14 md:flex-row md:text-left">
 
-          <p className="text-xs sm:text-sm text-white/70">
-            © {new Date().getFullYear()} SocialCare. All Rights Reserved.
+          <p className="text-sm text-[#D5DED8]">
+            © {new Date().getFullYear()} EventSphere. All rights reserved.
           </p>
 
-          <p className="text-xs sm:text-sm text-white/70">
-            Together We Make A{" "}
-            <span className="text-green-500 font-semibold">
-              Difference.
-            </span>
+          <p className="flex flex-wrap items-center justify-center gap-2 text-sm text-[#D5DED8]">
+            Made with
+            <Heart size={15} className="fill-[#C6A875] text-[#C6A875]" />
+            for a better community.
           </p>
 
         </div>
       </div>
-
     </footer>
   );
 };
