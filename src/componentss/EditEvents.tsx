@@ -80,7 +80,7 @@ export default function EditEvent({
 
     try {
       const res = await fetch(
-        `http://localhost:5000/manage-events/${event._id}`,
+        `${process.env.NEXT_PUBLIC_API_URL}/manage-events/${event._id}`,
         {
           method: "PATCH",
           headers: {

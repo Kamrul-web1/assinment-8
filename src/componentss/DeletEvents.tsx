@@ -22,7 +22,7 @@ export default function DeletEvents({
 
     try {
       const res = await fetch(
-        `http://localhost:5000/manage-events/${eventId}`,
+        `${process.env.NEXT_PUBLIC_API_URL}/manage-events/${eventId}`,
         {
           method: "DELETE",
         }

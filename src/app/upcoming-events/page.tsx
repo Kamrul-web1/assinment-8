@@ -47,7 +47,7 @@ export default function UpcomingEventsPage() {
     const fetchEvents = async () => {
       try {
         const res = await fetch(
-          "http://localhost:5000/all-upcoming-events"
+         `${process.env.NEXT_PUBLIC_API_URL}/all-upcoming-events`
         );
 
         if (!res.ok) {

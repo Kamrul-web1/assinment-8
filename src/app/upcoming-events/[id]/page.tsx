@@ -26,7 +26,7 @@ interface EventItem {
 
 export default function EventDetailsPage() {
   const params = useParams();
-  const router = useRouter();
+  
 
   const id = params.id as string;
 
@@ -38,7 +38,7 @@ export default function EventDetailsPage() {
     const fetchEvent = async () => {
       try {
         const response = await fetch(
-          `http://localhost:5000/events/${id}`
+          `${process.env.NEXT_PUBLIC_API_URL}/events/${id}`
         );
 
         if (!response.ok) {

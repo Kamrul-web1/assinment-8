@@ -37,7 +37,7 @@ export default function EventDetailsPage() {
     const fetchEvent = async () => {
       try {
         const res = await fetch(
-          `http://localhost:5000/manage-events/${id}`
+          `${process.env.NEXT_PUBLIC_API_URL}/manage-events/${id}`
         );
 
         if (!res.ok) {

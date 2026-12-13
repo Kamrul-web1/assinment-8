@@ -1,7 +1,7 @@
 
 "use client";
 
-import Link from "next/link";
+
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -18,21 +18,25 @@ export default function CreateEventPage() {
 
   const [loading, setLoading] = useState(false);
 
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
-  };
+const handleChange = (
+  e: React.ChangeEvent<
+    HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+  >
+) => {
+  const { name, value } = e.target;
+
+  setFormData((prev) => ({
+    ...prev,
+    [name]: value,
+  }));
+};
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
 
     try {
-      const res = await fetch("http://localhost:5000/create-event", {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/create-event`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

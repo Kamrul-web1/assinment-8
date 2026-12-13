@@ -43,7 +43,7 @@ export default function JoinedEventsPage() {
     const fetchJoinedEvents = async () => {
       try {
         const res = await fetch(
-          "http://localhost:5000/joined-events",
+          `${process.env.NEXT_PUBLIC_API_URL}/joined-events`,
           {
             credentials: "include",
           }
