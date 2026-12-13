@@ -2,7 +2,7 @@ import { betterAuth } from "better-auth";
 import { mongodbAdapter } from "@better-auth/mongo-adapter";
 import { MongoClient } from "mongodb";
 
-const mongoUrl = process.env.MONGODB_URL;
+const mongoUrl = process.env.MONGODB_URLL;
 
 if (!mongoUrl) {
   throw new Error("MONGODB_URL is missing in .env.local");

@@ -23,11 +23,15 @@ interface EventItem {
 async function getUpcomingEvents(): Promise<EventItem[]> {
   try {
     const res = await fetch(
-      `${process.env.NEXT_PUBLIC_API_URL}/upcoming-events `,
-      { cache: "no-store" }
+      `${process.env.NEXT_PUBLIC_API_URL}/upcoming-events`,
+      {
+        cache: "no-store",
+      }
     );
 
-    if (!res.ok) throw new Error("Failed to fetch events");
+    if (!res.ok) {
+      throw new Error("Failed to fetch upcoming events");
+    }
 
     return await res.json();
   } catch (error) {
